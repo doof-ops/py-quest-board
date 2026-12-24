@@ -1,0 +1,207 @@
+body {
+    background-color: #6da580;
+    margin: 15px;
+    font-size: 18px;
+    line-height: 28px;
+    color: #555;
+}
+
+header {
+    background-color: coral;
+    background-image: url('../images/greenleaf-tree-nursery.jpg');
+    width: 100%;
+    height: 574px;
+    margin: 0 auto;
+    background-size: cover;
+    background-position: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-radius: 20px;
+}
+
+.container {
+    display: grid;
+    border: 5px dashed coral;
+    padding: 10px;
+    grid-template-areas:
+        "about chatbox";
+    grid-template-columns: 3fr 2fr;
+    gap: 15px;
+    padding: 20px;
+    padding-top: 10px;
+    width: 96%;
+    max-width: 1125px;
+    margin: 10px auto;
+    font-family: sans-serif;
+    background-color:#efe;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    transition: grid-template-columns 1s ease-in-out;
+}
+/* trigger the transition if the container has a video */
+.container:has(video) {
+    grid-template-columns: 2fr 3fr;
+}
+
+h1 {
+    line-height: 1.33em;
+    text-align: center;
+}
+
+h1,h2,h3 {
+    color: darkgreen;
+}
+
+.about-container {
+    grid-area: about;
+    background-color:#fff;
+    border: 5px dashed lime;
+}
+
+.chat-container {
+    grid-area: chatbox;
+    background-color:#fff;
+    border: 5px dashed pink;
+}
+
+.about-container, .chat-container {
+    /* border: 2px solid lime; */
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0px;
+    background-color: #efe;
+}
+
+textarea {
+    padding: 5px 10px;
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+    border: 1px solid lightgray;
+    margin-right: -10px;
+    width: 76%;
+    font-size: 16px;
+}
+
+button {
+    background-color: dodgerblue;
+    color: #fff;
+    padding: 5px 15px; /* TopBtm RtLft */
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+    border: 1px solid lightgray;
+    margin-left: 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: cornflowerblue;
+}
+
+/* entire chat appears in the chat-window */
+.chat-window {
+    border: 2px solid lightgray;
+    /* border: 2px dashed purple; */
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 0px;
+    margin-top: 15px;
+    height: 350px;
+    border-top-right-radius: 0px;
+    border-top-left-radius: 0px;
+    overflow-y: auto; /* make scroll bar if needed */
+}
+
+/* individual user and ai msgs both use this class */
+.chat-bubble {
+    border: 1px solid lightgray;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    width: 75%;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+/* only user msgs get this class */
+.user-bubble {
+    background-color: dodgerblue;
+    margin-left: auto;
+    margin-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: #fff;
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+/* only user msgs get this class */
+.ai-bubble {
+    background-color: #efefef;
+    color: #333;
+    margin-right: auto;
+    margin-left: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    /* letter-spacing: 1px; */
+    text-align: left;
+}
+
+/* excited bunny chat progress indicator */
+.excited-bunny-gif {
+    display: none;
+    /* display: block; */
+    /* opacity: 0; */
+    margin: 0px auto;
+    width: 60%;
+    /* transition: opacity .6s ease-in-out; */
+}
+
+.chat-window img {
+    width: 90%;
+    margin: 10px;
+}
+
+.chat-input {
+    border: 2px dashed rgb(22, 179, 95);
+    padding: 10px;
+}
+
+select {
+    background-color: dodgerblue;
+    color: #fff;
+    padding: 5px 15px; /* TopBtm RtLft */
+    border-radius: 10px;
+    border: 1px solid lightgray;
+    margin-bottom: 15px;
+    font-size: 16px;
+    width: 97%;
+}
+
+h3 {
+    margin-bottom: 5px;
+}
+
+.spinner {
+    /* display: none; */
+    margin: 20px auto; /* TB LR */
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 10px solid #00000033;
+    border-top: 10px solid #3298db;
+    /* animate the spinner */
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+/* Enter starts a new line; the Send button submits the message. */
+textarea { resize: vertical; vertical-align: middle; font-family: inherit; }
+.chat-input { display: flex; align-items: center; gap: 10px; }
+#bunny-gif { width: 110px; display: none; }
