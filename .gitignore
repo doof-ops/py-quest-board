@@ -1,0 +1,13 @@
+# ignore virtual environment
+.venv/
+# ignore environment variables
+.env
+# ignore IDE-Editor specific files
+*.vscode/
+.idea/
+# ignore compiled python files
+__pycache__/
+*.pyc
+# ignore big graphics and audio files
+*.psd
+*.wav
