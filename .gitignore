@@ -11,3 +11,6 @@ __pycache__/
 # ignore big graphics and audio files
 *.psd
 *.wav
+
+# Ignore mac file - ds store
+.DS_Store
